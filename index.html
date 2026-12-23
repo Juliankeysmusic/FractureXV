@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FRACTURA XV — Prototipo Base</title>
+<style>
+body {
+margin: 0;
+background: #0b0b0e;
+color: #e6dfd3;
+font-family: monospace;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 16px;
+gap: 10px;
+}
+#hud {
+width: 800px;
+display: flex;
+justify-content: space-between;
+font-size: 14px;
+background: #15151c;
+padding: 10px 14px;
+border: 1px solid #333;
+}
+canvas {
+border: 2px solid #4a4339;
+background: #101
+016;
+}
+</style>
+</head>
+<body>
+<div id="hud">
+<span id="stateLabel">ESTADO: ACTIVE_CHASE</span>
+<span id="piecesLabel">PIEZAS RESTANTES: 4</span>
+<span id="contactLabel">CONTACTO: 0.00s / 1.00s</span>
+<span id="statusLabel">VIDAS: 3</span>
+</div>
+<canvas id="gameCanvas" width="800" height="500"></canvas>
+<script src="FractureXV.js"></script>
+</body>
+</html>
