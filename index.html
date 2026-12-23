@@ -1,45 +1,156 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FRACTURA XV — Prototipo Base</title>
-<style>
-body {
-margin: 0;
-background: #0b0b0e;
-color: #e6dfd3;
-font-family: monospace;
-display: flex;
-flex-direction: column;
-align-items: center;
-padding: 16px;
-gap: 10px;
-}
-#hud {
-width: 800px;
-display: flex;
-justify-content: space-between;
-font-size: 14px;
-background: #15151c;
-padding: 10px 14px;
-border: 1px solid #333;
-}
-canvas {
-border: 2px solid #4a4339;
-background: #101
-016;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fracture XV</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      background: #0b0b0e;
+      color: #e6dfd3;
+      font-family: monospace;
+      display: grid;
+      place-items: center;
+    }
+
+    .title-screen {
+      width: min(800px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .logo {
+      display: block;
+      width: min(100%, 760px);
+      height: auto;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: min(280px, 100%);
+    }
+
+    .menu-button {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #8c7d65;
+      background: #15151c;
+      color: #efe6d5;
+      font: inherit;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .menu-button:hover,
+    .menu-button:focus-visible {
+      background: #33241f;
+      border-color: #f0c674;
+      outline: none;
+    }
+
+    .menu-button:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    #startError {
+      color: #ff9f68;
+    }
+
+    #gameArea {
+      width: min(800px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #gameArea[hidden],
+    .title-screen[hidden] {
+      display: none;
+    }
+
+    #hud {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 10px 14px;
+      border: 1px solid #333;
+      background: #15151c;
+      font-size: 14px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 2px solid #4a4339;
+      background: #101016;
+    }
+  </style>
 </head>
 <body>
-<div id="hud">
-<span id="stateLabel">ESTADO: ACTIVE_CHASE</span>
-<span id="piecesLabel">PIEZAS RESTANTES: 4</span>
-<span id="contactLabel">CONTACTO: 0.00s / 1.00s</span>
-<span id="statusLabel">VIDAS: 3</span>
-</div>
-<canvas id="gameCanvas" width="800" height="500"></canvas>
-<script src="FractureXV.js"></script>
+  <main id="titleScreen" class="title-screen">
+    <img class="logo" src="assets/logofracturexv.png" alt="Fracture XV" />
+    <nav class="menu" aria-label="Main menu">
+      <button id="startButton" class="menu-button" type="button">Start Game</button>
+      <a class="menu-button" href="gemini-code-1796973115789.pdf" target="_blank" rel="noopener">
+        About Us
+      </a>
+    </nav>
+    <p id="startError" role="alert" hidden>Could not load the game. Please refresh and try again.</p>
+  </main>
+
+  <main id="gameArea" hidden>
+    <div id="hud">
+      <span id="stateLabel">ESTADO: ACTIVE_CHASE</span>
+      <span id="piecesLabel">PIEZAS RESTANTES: 4</span>
+      <span id="contactLabel">CONTACTO: 0.00s / 1.00s</span>
+      <span id="statusLabel">VIDAS: 3</span>
+    </div>
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+  </main>
+
+  <script>
+    const startButton = document.getElementById("startButton");
+    const titleScreen = document.getElementById("titleScreen");
+    const gameArea = document.getElementById("gameArea");
+    const startError = document.getElementById("startError");
+
+    startButton.addEventListener("click", () => {
+      startButton.disabled = true;
+      startError.hidden = true;
+      gameArea.hidden = false;
+
+      const gameScript = document.createElement("script");
+      gameScript.src = "FractureXV.js";
+      gameScript.onload = () => {
+        titleScreen.hidden = true;
+      };
+      gameScript.onerror = () => {
+        gameArea.hidden = true;
+        startButton.disabled = false;
+        startError.hidden = false;
+        gameScript.remove();
+      };
+      document.body.appendChild(gameScript);
+    });
+  </script>
 </body>
 </html>
